@@ -63,8 +63,15 @@ export const className = `
   .foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid #21262d; color: #7d8590; font-size: 10px; }
   .empty { padding: 8px 0; color: #7d8590; }
   [data-clock-root] { height: 100%; display: flex; flex-direction: column; }
-  .list { flex: 1; min-height: 0; overflow: hidden;
-          -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); }
+  /* The list scrolls (trackpad / mouse wheel). The bottom fades only while
+     there is more below, so the last row is clear once you reach it. */
+  .list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+          overscroll-behavior: contain; scrollbar-width: thin; }
+  .list::-webkit-scrollbar { width: 6px; }
+  .list::-webkit-scrollbar-track { background: transparent; }
+  .list::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+  .list::-webkit-scrollbar-thumb:hover { background: #484f58; }
+  .list.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); }
   .foot { margin-top: auto; }
   .grip { position: absolute; right: 7px; bottom: 7px; width: 12px; height: 12px;
           cursor: nwse-resize; opacity: 0.4;
@@ -203,6 +210,14 @@ function resetPosition(event) {
   }
 }
 
+// ---------- scrolling ----------
+// Adds the bottom fade only when there are more rows below what you can see.
+function updateFade(list) {
+  if (!list) return;
+  const more = list.scrollTop + list.clientHeight < list.scrollHeight - 2;
+  list.classList.toggle("more", more);
+}
+
 // ---------- resizing: drag the grip in the bottom-right corner ----------
 // A bigger card just shows more rows (the list fills whatever height it gets).
 
@@ -225,6 +240,7 @@ function startResize(event) {
     const height = Math.max(MIN_HEIGHT, start.height + (e.clientY - mouseY));
     box.style.width = width + "px";
     box.style.height = height + "px";
+    updateFade(box.querySelector(".list"));
   }
 
   function drop() {
@@ -282,7 +298,7 @@ export const render = ({ output }) => {
         </div>
       </div>
 
-      <div className="list">
+      <div className="list" ref={updateFade} onScroll={(e) => updateFade(e.currentTarget)}>
         {contests.length === 0 && <div className="empty">Nothing scheduled. Time to practise ✓</div>}
         {contests.slice(0, MAX_ROWS).map((c) => {
           const s = status(c, now);

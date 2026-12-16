@@ -26,6 +26,7 @@ The card appears **to the right of Repo Radar**.
 - **Click a contest** → opens it in your browser (register there)
 - **Drag the header** to move it · **double-click the header** → back to default spot
 - **Resize it: drag the grip ⌟ in the bottom-right corner** → taller card = more rows · double-click the header also resets the size
+- **Scroll the list** with the trackpad / mouse wheel to see the rest · the bottom fades while there is more below
 - Chips: **LIVE** (solid green) · **in 3h 16m** (green = within 24 h) · **in 3d** (grey)
 - Badges: **CF** Codeforces · **LC** LeetCode · **CC** CodeChef · **AC** AtCoder  → acronym **C-L-C-A**
 - Footer says **offline: …** if a site did not answer (its last known contests stay on screen)
