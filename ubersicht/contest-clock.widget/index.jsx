@@ -6,7 +6,7 @@ import { run } from "uebersicht";
 
 // ---------- settings you may change ----------
 const PROJECT = "~/Shrinkhal-Github/contest-clock-widget";
-const MAX_ROWS = 7;
+const MAX_ROWS = 8;
 // -------------------------------------------------
 
 export const command =
@@ -16,14 +16,18 @@ export const command =
 
 export const refreshFrequency = 60 * 1000; // every minute, so countdowns tick
 
-// Sits to the RIGHT of Repo Radar (same row): Repo Radar's left edge + its width
-// + its padding and border (34px) + a 12px gap. Drag the header to move it.
+// Second card in the row, right of Repo Radar. Drag the header to move it.
 // Colours = GitHub dark theme, like Repo Radar.
 export const className = `
-  top: calc(36vh + 14px);
-  left: calc(0.95vw + max(20.1vw, 290px) + 34px + 12px);
-  width: 20.1vw;
-  min-width: 290px;
+  /* Same grid as the macOS widgets (measured on a 1512 pt screen):
+     card width = 20.3vw (one "medium" widget), gap = 1.02vw, left margin = 0.9vw.
+     box-sizing: border-box -> width INCLUDES padding + border, like a native widget.
+     All three cards share one height, so their tops and bottoms line up. */
+  top: calc(36vh - 8px);
+  left: calc(0.9vw + max(20.3vw, 300px) + 1.02vw);
+  box-sizing: border-box;
+  width: max(20.3vw, 300px);
+  height: 400px;
   padding: 14px 16px 12px;
   border-radius: 22px;
   background: rgba(13, 17, 23, 0.94);
@@ -58,6 +62,10 @@ export const className = `
 
   .foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid #21262d; color: #7d8590; font-size: 10px; }
   .empty { padding: 8px 0; color: #7d8590; }
+  [data-clock-root] { height: 100%; display: flex; flex-direction: column; }
+  .list { flex: 1; min-height: 0; overflow: hidden;
+          -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); }
+  .foot { margin-top: auto; }
 `;
 
 // Platform badge colours (GitHub palette)
