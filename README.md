@@ -1,3 +1,5 @@
+<img src="assets/icon.png" width="96" alt="Contest Clock icon">
+
 # Contest Clock widget
 
 A **macOS desktop widget** with live countdowns to upcoming **Codeforces, LeetCode, CodeChef and AtCoder** contests.

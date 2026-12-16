@@ -77,6 +77,7 @@ export const className = `
           cursor: nwse-resize; opacity: 0.4;
           border-right: 2px solid #7d8590; border-bottom: 2px solid #7d8590; border-radius: 0 0 4px 0; }
   .grip:hover { opacity: 1; }
+  .logo { width: 18px; height: 18px; border-radius: 5px; vertical-align: -3px; margin-right: 6px; }
 `;
 
 // Platform badge colours (GitHub palette)
@@ -266,7 +267,7 @@ export const render = ({ output }) => {
     return (
       <div data-clock-root ref={placeAtSavedSpot}>
         <div className="top" onMouseDown={startDrag} onDoubleClick={resetPosition}>
-          <div className="title">Contest Clock</div>
+          <div className="title"><img className="logo" src="contest-clock.widget/icon.png" alt="" onError={(e) => (e.currentTarget.style.display = "none")} />Contest Clock</div>
         </div>
         <div className="foot">Waiting for the first check… (errors go to ~/.contest-clock/error.log)</div>
       </div>
@@ -293,7 +294,7 @@ export const render = ({ output }) => {
         {next && nextStatus.kind === "live" && <div className="big live">LIVE</div>}
         {next && nextStatus.kind !== "live" && <div className="big">{countdown(next.start - now)}</div>}
         <div className="label">
-          <div className="title">Contest Clock</div>
+          <div className="title"><img className="logo" src="contest-clock.widget/icon.png" alt="" onError={(e) => (e.currentTarget.style.display = "none")} />Contest Clock</div>
           <div className="next">{next ? next.platform + " · " + next.name : "no contests in the next 14 days"}</div>
         </div>
       </div>
