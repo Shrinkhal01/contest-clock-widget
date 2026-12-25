@@ -2,8 +2,10 @@
 
 # Contest Clock widget
 
+[![Tests](https://github.com/Shrinkhal01/contest-clock-widget/actions/workflows/tests.yml/badge.svg)](https://github.com/Shrinkhal01/contest-clock-widget/actions/workflows/tests.yml)
+
 A **macOS desktop widget** with live countdowns to upcoming **Codeforces, LeetCode, CodeChef and AtCoder** contests.
-GitHub dark theme, matches **Repo Radar**. **No Claude, no Xcode** at runtime.
+GitHub dark theme, matches [**Repo Radar**](https://github.com/Shrinkhal01/repo-radar-widget). **No Claude, no Xcode** at runtime.
 
 ## How it works (the alarm-clock picture)
 
@@ -15,8 +17,12 @@ Why ask the sites only **once an hour**? → schedules rarely change → the wid
 
 ## Install (one time)
 
+You need macOS and [Übersicht](https://tracesof.net/uebersicht/), which is free.
+
 ```bash
-cd ~/Shrinkhal-Github/contest-clock-widget
+brew install --cask ubersicht
+git clone https://github.com/Shrinkhal01/contest-clock-widget.git
+cd contest-clock-widget
 bash install.sh
 ```
 
@@ -36,7 +42,7 @@ The card appears **to the right of Repo Radar**.
 ## Run the backend alone
 
 ```bash
-cd ~/Shrinkhal-Github/contest-clock-widget/backend
+cd contest-clock-widget/backend
 python3 contests.py --print               # table in the terminal
 python3 contests.py --max-age 0 --print   # ignore the saved copy, ask the sites now
 python3 contests.py --notify 0            # no notifications
@@ -71,3 +77,7 @@ install.sh                     links the widget into Übersicht
 
 - **Shrinkhal** ([@Shrinkhal01](https://github.com/Shrinkhal01)): idea, testing on a real Mac, every git command
 - **Claude** (Anthropic): pair programmer; wrote the backend, tests and widget with Shrinkhal
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
