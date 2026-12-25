@@ -5,13 +5,18 @@
 import { run } from "uebersicht";
 
 // ---------- settings you may change ----------
-const PROJECT = "~/Shrinkhal-Github/contest-clock-widget";
 const MAX_ROWS = 40; // the card height decides how many are visible
 // -------------------------------------------------
 
+// Finds this repo wherever you cloned it: Übersicht reaches the widget through a
+// symlink (install.sh makes it), and `cd -P` follows that link back to the real folder.
+const FIND_REPO =
+  `W=contest-clock.widget; [ -d "$W" ] || W=.; ` +
+  `REPO="$(cd -P "$W/../.." 2>/dev/null && pwd)"`;
+
 export const command =
-  `mkdir -p ~/.contest-clock; ` +
-  `/usr/bin/python3 ${PROJECT}/backend/contests.py >/dev/null 2>~/.contest-clock/error.log; ` +
+  `${FIND_REPO}; mkdir -p ~/.contest-clock; ` +
+  `/usr/bin/python3 "$REPO/backend/contests.py" >/dev/null 2>~/.contest-clock/error.log; ` +
   `cat ~/.contest-clock/contests.json`;
 
 export const refreshFrequency = 60 * 1000; // every minute, so countdowns tick
