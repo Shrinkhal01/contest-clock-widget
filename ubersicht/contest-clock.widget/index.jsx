@@ -22,71 +22,69 @@ export const command =
 export const refreshFrequency = 60 * 1000; // every minute, so countdowns tick
 
 // Second card in the row, right of Repo Radar. Drag the header to move it.
-// Colours = GitHub dark theme, like Repo Radar.
+// Colours = Ubuntu 22.04 and its terminal, the same on all cards.
 export const className = `
-  /* Same grid as the macOS widgets (measured on a 1512 pt screen):
-     card width = 20.3vw (one "medium" widget), gap = 1.02vw, left margin = 0.9vw.
-     box-sizing: border-box -> width INCLUDES padding + border, like a native widget.
-     All three cards share one height, so their tops and bottoms line up. */
+  /* Second card in the row. All cards share one size and one height. */
   top: calc(36vh - 8px);
   left: calc(0.9vw + max(20.3vw, 300px) + 1.02vw);
   box-sizing: border-box;
   width: max(20.3vw, 300px);
   height: 400px;
-  padding: 14px 16px 12px;
-  border-radius: 22px;
-  background: rgba(13, 17, 23, 0.94);
-  border: 1px solid #30363d;
-  color: #e6edf3;
-  font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.6);
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid #3A3A3A;
+  background: #1E1E1E;
+  color: #F2F2F2;
+  font: 13px/1.4 Ubuntu, "Ubuntu Sans", -apple-system, "Helvetica Neue", Arial, sans-serif;
 
-  .top { display: flex; align-items: center; gap: 10px; cursor: grab; }
-  .top:active { cursor: grabbing; }
-  .big { font-size: 30px; font-weight: 700; line-height: 1; color: #3fb950; white-space: nowrap; }
-  .big.live { color: #ffffff; background: #238636; padding: 4px 10px; border-radius: 10px; font-size: 22px; }
-  .title { font-weight: 600; font-size: 14px; color: #e6edf3; }
-  .label { color: #7d8590; line-height: 1.35; overflow: hidden; }
-  .label .next { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .list { margin-top: 10px; }
-  .row { display: flex; align-items: center; gap: 8px; padding: 6px 0;
-         border-top: 1px solid #21262d; cursor: pointer; }
-  .row:hover .name { text-decoration: underline; }
-  .badge { font-size: 10px; font-weight: 700; width: 24px; text-align: center; padding: 1px 0;
-           border-radius: 6px; border: 1px solid #30363d; background: #161b22; }
-  .info { flex: 1; overflow: hidden; }
-  .name { font-weight: 600; color: #4493f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .when { color: #7d8590; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .chip { font-size: 11px; font-weight: 500; padding: 0 7px; line-height: 18px;
-          border-radius: 2em; border: 1px solid; white-space: nowrap; }
-  .chip.live  { color: #ffffff; background: #238636; border-color: rgba(240,246,252,0.1); font-weight: 600; }
-  .chip.today { color: #3fb950; background: rgba(46,160,67,0.15); border-color: rgba(46,160,67,0.4); }
-  .chip.later { color: #e6edf3; background: #21262d; border-color: #30363d; }
-
-  .foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid #21262d; color: #7d8590; font-size: 10px; }
-  .empty { padding: 8px 0; color: #7d8590; }
   [data-clock-root] { height: 100%; display: flex; flex-direction: column; }
-  /* The list scrolls (trackpad / mouse wheel). The bottom fades only while
-     there is more below, so the last row is clear once you reach it. */
-  .list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+
+  /* The top looks like the title bar of an Ubuntu window */
+  .top { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: grab;
+         background: #300A24; border-bottom: 1px solid #3A3A3A; }
+  .top:active { cursor: grabbing; }
+  .title { color: #F2F2F2; font-weight: 700; font-size: 14px; }
+  .label { color: #C5C5C5; font-size: 12px; line-height: 1.4; }
+  .logo { width: 16px; height: 16px; border-radius: 3px; vertical-align: -3px; margin-right: 6px; }
+
+  /* The list scrolls. The bottom fades only while there is more below. */
+  .list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 14px;
           overscroll-behavior: contain; scrollbar-width: thin; }
   .list::-webkit-scrollbar { width: 6px; }
   .list::-webkit-scrollbar-track { background: transparent; }
-  .list::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
-  .list::-webkit-scrollbar-thumb:hover { background: #484f58; }
+  .list::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 3px; }
+  .list::-webkit-scrollbar-thumb:hover { background: #888888; }
   .list.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); }
-  .foot { margin-top: auto; }
-  .grip { position: absolute; right: 7px; bottom: 7px; width: 12px; height: 12px;
-          cursor: nwse-resize; opacity: 0.4;
-          border-right: 2px solid #7d8590; border-bottom: 2px solid #7d8590; border-radius: 0 0 4px 0; }
+
+  .foot { margin-top: auto; padding: 6px 14px 7px; border-top: 1px solid #3A3A3A; color: #888888; font-size: 11px;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grip { position: absolute; right: 5px; bottom: 5px; width: 9px; height: 9px; cursor: nwse-resize; opacity: 0.5;
+          border-right: 2px solid #888888; border-bottom: 2px solid #888888; }
   .grip:hover { opacity: 1; }
-  .logo { width: 18px; height: 18px; border-radius: 5px; vertical-align: -3px; margin-right: 6px; }
+
+  .top .label { min-width: 0; }
+  .big { font: 700 26px/1 "Ubuntu Mono", "JetBrains Mono", Menlo, monospace; word-spacing: -0.3em; color: #E95420; white-space: nowrap; }
+  .big.live { padding: 4px 8px; border-radius: 3px; background: #E95420; color: #1A0802; font-size: 18px; }
+  .label .next { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #3A3A3A; cursor: pointer; }
+  .row:last-child { border-bottom: none; }
+  .row:hover .name { text-decoration: underline; }
+  .badge { width: 26px; text-align: center; font: 700 12px/18px "Ubuntu Mono", "JetBrains Mono", Menlo, monospace; border: 1px solid #3A3A3A; border-radius: 3px; background: #2C2C2C; }
+  .info { flex: 1; overflow: hidden; }
+  .name { color: #D58AE8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .when { color: #888888; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* orange = running now, green = within 24 hours, grey = later */
+  .chip { padding: 0 6px; font: 12px/18px "Ubuntu Mono", "JetBrains Mono", Menlo, monospace; border: 1px solid #3A3A3A; border-radius: 3px; white-space: nowrap; }
+  .chip.live { background: #E95420; border-color: #E95420; color: #1A0802; font-weight: 700; }
+  .chip.today { color: #8AE234; }
+  .chip.later { color: #C5C5C5; }
+  .empty { padding: 8px 0; color: #C5C5C5; }
 `;
 
-// Platform badge colours (GitHub palette)
-const BADGE_COLORS = { CF: "#4493f8", LC: "#d29922", CC: "#a371f7", AC: "#e6edf3" };
+// Platform badge colours (from the Ubuntu terminal)
+const BADGE_COLORS = { CF: "#34E2E2", LC: "#FCE94F", CC: "#D58AE8", AC: "#F2F2F2" };
 
 // ---------- time helpers ----------
 
@@ -310,7 +308,7 @@ export const render = ({ output }) => {
           const s = status(c, now);
           return (
             <div className="row" key={c.url + c.start} onClick={() => openContest(c.url)} title={c.url}>
-              <span className="badge" style={{ color: BADGE_COLORS[c.short] || "#e6edf3" }}>{c.short}</span>
+              <span className="badge" style={{ color: BADGE_COLORS[c.short] || "#F2F2F2" }}>{c.short}</span>
               <div className="info">
                 <div className="name">{c.name}</div>
                 <div className="when">{startText(c.start, c.duration)}</div>
